@@ -26,7 +26,7 @@
 <body>
 <div class="wrap">
   <h1>応募</h1>
-  <p class="lead">①〜④は入力してください。そのほかは、わかる範囲でOKです。本名と年収は、今は書かなくても大丈夫です。</p>
+  <p class="lead">①〜④と⑬は入力してください。そのほかは、わかる範囲でOKです。年収は、書かなくても大丈夫です。</p>
 
   <label for="nick">① ニックネーム<span class="req">必須</span></label>
   <input type="text" id="nick" autocomplete="off">
@@ -93,9 +93,10 @@
   </select>
   <p class="note">※面接のときに相談させていただき、最終的なお給与は決定いたします。</p>
 
-  <h2>今は書かなくてもOK</h2>
-  <label for="name">⑬ 本名・フリガナ</label>
+  <h2>本名</h2>
+  <label for="name">⑬ 本名・フリガナ<span class="req">必須</span></label>
   <input type="text" id="name" autocomplete="off">
+  <p class="note">※書類選考時のやり取りをスムーズにするため。</p>
 
   <p id="err" class="note" style="color:#c0392b"></p>
   <button type="button" id="send">LINEに送る</button>
@@ -118,8 +119,8 @@
   });
   document.getElementById('send').addEventListener('click', function(){
     var err = document.getElementById('err');
-    if (!v('nick') || !v('home') || !v('job') || !v('exp')) {
-      err.textContent = '①〜④は入力してください。';
+    if (!v('nick') || !v('home') || !v('job') || !v('exp') || !v('name')) {
+      err.textContent = '①〜④と⑬は入力してください。';
       return;
     }
     err.textContent = '';
@@ -140,7 +141,7 @@
     }
     if (v('inc')) L.push('⑪ 今の年収：' + v('inc'));
     if (v('want')) L.push('⑫ 希望年収：' + v('want'));
-    if (v('name')) L.push('⑬ 本名・フリガナ：' + v('name'));
+    L.push('⑬ 本名・フリガナ：' + v('name'));
     var text = L.join('\n');
     var isPhone = /iPhone|iPad|Android/i.test(navigator.userAgent);
     if (isPhone) {
