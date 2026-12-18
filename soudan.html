@@ -46,6 +46,11 @@
   <textarea id="memo" placeholder="いまの気持ちや状況を、短くても大丈夫です"></textarea>
 
   <button type="button" id="send">LINEに送る</button>
+  <div id="copyBox" class="hide">
+    <label for="copyText">送る内容</label>
+    <textarea id="copyText" readonly></textarea>
+    <p class="note" id="copyMsg"></p>
+  </div>
   <p class="note">ボタンを押すとLINEが開き、入力した内容が入ります。最後に、LINEの「送信」を押してください。書いてもらった内容は、担当のmakotoだけが見ます。</p>
 </div>
 
@@ -65,7 +70,16 @@
     if (kind.value === 'その他' && other) lines.push('　その他の内容：' + other);
     if (memo) lines.push('③ ひとこと：' + memo);
     var text = lines.join('\n');
-    location.href = 'https://line.me/R/oaMessage/%40551ekubf/?' + encodeURIComponent(text);
+    var isPhone = /iPhone|iPad|Android/i.test(navigator.userAgent);
+    if (isPhone) {
+      location.href = 'https://line.me/R/oaMessage/%40551ekubf/?' + encodeURIComponent(text);
+    } else {
+      var box = document.getElementById('copyBox');
+      document.getElementById('copyText').value = text;
+      box.className = '';
+      document.getElementById('copyText').select();
+      try { document.execCommand('copy'); document.getElementById('copyMsg').textContent = 'コピーしました。LINEのトークに貼り付けて、送信してください。'; } catch(e) { document.getElementById('copyMsg').textContent = '下の文を全部コピーして、LINEのトークに貼り付けて、送信してください。'; }
+    }
   });
 </script>
 </body>
