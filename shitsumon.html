@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>質問 | 大誠自動車 なんでも相談</title>
+<style>
+  body{font-family:"Hiragino Sans","Yu Gothic",sans-serif;margin:0;background:#f4f6fa;color:#1a2540;line-height:1.6}
+  .wrap{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+  h1{font-size:20px;margin:8px 0 4px}
+  p.lead{font-size:14px;margin:0 0 18px;color:#44506b}
+  label{display:block;font-weight:700;font-size:15px;margin:18px 0 6px}
+  input[type=text],select,textarea{width:100%;box-sizing:border-box;font-size:16px;padding:12px;border:1px solid #b9c3d8;border-radius:8px;background:#fff}
+  textarea{min-height:110px}
+  .hide{display:none}
+  button{width:100%;margin-top:24px;padding:16px;font-size:17px;font-weight:700;color:#fff;background:#06c755;border:0;border-radius:10px}
+  .note{font-size:13px;color:#44506b;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>質問</h1>
+  <p class="lead">仕事や会社について、聞きたいことを送ってください。答えたくないところは、飛ばしてください。</p>
+
+  <label for="nick">ニックネーム（なくてOK）</label>
+  <input type="text" id="nick" placeholder="呼ばれたい名前でOK" autocomplete="off">
+
+  <label for="ask">聞きたいこと</label>
+  <textarea id="ask" placeholder="どんなことでも書いてください"></textarea>
+
+  <label for="job">気になる仕事</label>
+  <select id="job">
+    <option value="">選んでください</option>
+    <option>整備士</option>
+    <option>営業</option>
+    <option>回送</option>
+    <option>フロント</option>
+    <option>まだ決めていない</option>
+  </select>
+
+  <button type="button" id="send">LINEに送る</button>
+
+  <div id="copyBox" class="hide">
+    <label for="copyText">送る内容</label>
+    <textarea id="copyText" readonly></textarea>
+    <p class="note" id="copyMsg"></p>
+  </div>
+  <p class="note">ボタンを押すとLINEが開き、入力した内容が入ります。最後に、LINEの「送信」を押してください。書いてもらった内容は、担当のmakotoだけが見ます。</p>
+</div>
+
+<script>
+  document.getElementById('send').addEventListener('click', function(){
+    var lines = ['【受付：質問】'];
+    var nick = document.getElementById('nick').value.trim();
+    var ask = document.getElementById('ask').value.trim();
+    var job = document.getElementById('job').value;
+    if (nick) lines.push('① ニックネーム：' + nick);
+    if (ask) lines.push('② 聞きたいこと：' + ask);
+    if (job) lines.push('③ 気になる仕事：' + job);
+    var text = lines.join('\n');
+    var isPhone = /iPhone|iPad|Android/i.test(navigator.userAgent);
+    if (isPhone) {
+      location.href = 'https://line.me/R/oaMessage/%40551ekubf/?' + encodeURIComponent(text);
+    } else {
+      document.getElementById('copyText').value = text;
+      document.getElementById('copyBox').className = '';
+      document.getElementById('copyText').select();
+      try { document.execCommand('copy'); document.getElementById('copyMsg').textContent = 'コピーしました。LINEのトークに貼り付けて、送信してください。'; } catch(e) { document.getElementById('copyMsg').textContent = '上の文を全部コピーして、LINEのトークに貼り付けて、送信してください。'; }
+    }
+  });
+</script>
+</body>
+</html>
